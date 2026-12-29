@@ -1,5 +1,8 @@
+import os
+
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
+from langchain_anthropic import ChatAnthropic
 from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
 
@@ -31,11 +34,14 @@ Musk's political activities, views, and statements have made him a polarizing fi
     )
 
     # llm = ChatOllama(temperature=0, model="gemma3:270m")
-    llm = ChatOpenAI(model="gpt-6.2-sol")
+    # llm = ChatOpenAI(model="gpt-6.2-sol")
+    llm = ChatAnthropic(
+        model="claude-sonnet-5-5", api_key=os.getenv("ANTHROPIC_API_KEY")
+    )
     chain = summary_prompt_template | llm
 
     response = chain.invoke(input={"information": information})
-    print(response.content)
+    print(response.text)
 
 if __name__ == "__main__":
     main()
